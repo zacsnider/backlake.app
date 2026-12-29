@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["37T794474L.com.zacsnider.backlake"],
+        "components": [{ "/": "/spot", "#": "*at=*" }]
+      }
+    ]
+  }
+}

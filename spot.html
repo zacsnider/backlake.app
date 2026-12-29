@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A spot from Backlake</title>
+    <!-- What Messages shows under a link. The same for every spot, because the site is never told which. -->
+    <meta property="og:title" content="A spot from Backlake" />
+    <meta property="og:image" content="https://backlake.app/icon.png" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="icon" href="/icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/spot.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div class="card">
+        <div>
+          <h1 id="name">Shared Spot</h1>
+          <p id="kind" class="quiet"></p>
+        </div>
+        <a id="maps" class="button" hidden>Open in Apple Maps</a>
+        <p id="missing" class="quiet" hidden>This link is missing its place. Ask for it to be sent again.</p>
+        <noscript><p class="quiet">Turn on JavaScript to see this spot.</p></noscript>
+      </div>
+      <footer class="quiet">Shared from Backlake, a private fishing log for the Texas coast.</footer>
+    </main>
+  </body>
+</html>
