@@ -5,8 +5,10 @@ const parts = new URLSearchParams(location.hash.slice(1));
 const [latitude, longitude, ...rest] = (parts.get("at") ?? "").split(",").map((text) => (text.trim() ? Number(text) : NaN));
 const isPlace = rest.length === 0 && Math.abs(latitude) <= 90 && Math.abs(longitude) <= 180;
 
-const name = parts.get("name")?.trim().slice(0, 100) || "Shared Spot";
-const kinds = parts.getAll("kind").slice(0, 10).map((kind) => kind.slice(0, 100));
+// `Array.from` counts whole characters. Half an emoji would stop the page at the map link below.
+const shorten = (text) => Array.from(text.trim()).slice(0, 100).join("");
+const name = shorten(parts.get("name") ?? "") || "Shared Spot";
+const kinds = parts.getAll("kind").slice(0, 10).map(shorten);
 
 // `textContent` puts text on the page as plain words, so nothing in a link can act as code.
 document.getElementById("name").textContent = name;
