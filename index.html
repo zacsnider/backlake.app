@@ -4,22 +4,154 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Backlake</title>
-    <meta name="description" content="A private fishing log for the Texas coast." />
+    <meta name="description" content="A private fishing log for the Texas coast. See which of your spots have enough water before you go." />
     <meta property="og:title" content="Backlake" />
+    <meta property="og:description" content="A private fishing log for the Texas coast. See which of your spots have enough water before you go." />
     <meta property="og:image" content="https://backlake.app/icon.png" />
+    <!-- Safari on an iPhone shows a small banner at the top that opens the app, or its App Store page.
+         It shows nothing until the app is on the App Store. -->
+    <meta name="apple-itunes-app" content="app-id=6851942273" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'" />
     <link rel="apple-touch-icon" href="/icon.png" />
     <link rel="icon" href="/icon.png" />
     <link rel="stylesheet" href="/style.css" />
   </head>
-  <body>
+  <body class="page">
+    <header class="top">
+      <a class="name" href="/">Backlake</a>
+      <!-- A label until the app is on the App Store. Then it is a link to https://apps.apple.com/app/id6851942273 -->
+      <span class="soon">Coming soon</span>
+    </header>
+
     <main>
-      <div class="card">
-        <div>
-          <h1>Backlake</h1>
-          <p class="quiet">A private fishing log for the Texas coast.</p>
+      <section class="hero">
+        <h1>Know when you can get in</h1>
+        <p class="lead quiet">See which of your fishing spots on the Texas coast have water.</p>
+        <p class="soon">Coming soon to the App Store</p>
+        <p class="small quiet">For iPhone. Requires iOS 26 or later.</p>
+        <!-- Three screens: the main one, and a smaller one behind it on each side.
+             Each picture has a dark twin, shown to someone whose phone is in Dark Mode. -->
+        <div class="trio">
+          <picture class="phone side left">
+            <source srcset="/shots/water-dark.jpg" media="(prefers-color-scheme: dark)" />
+            <img
+              src="/shots/water-light.jpg"
+              width="780"
+              height="1696"
+              alt="A spot's page, saying the water is too low at this level, above a chart of the water."
+            />
+          </picture>
+          <picture class="phone">
+            <source srcset="/shots/spots-dark.jpg" media="(prefers-color-scheme: dark)" />
+            <img
+              src="/shots/spots-light.jpg"
+              width="780"
+              height="1696"
+              alt="A map of the bays around Rockport with a pin on each spot, over a list of spots marked Fine, Tight or Too low."
+            />
+          </picture>
+          <picture class="phone side right">
+            <source srcset="/shots/log-dark.jpg" media="(prefers-color-scheme: dark)" />
+            <img
+              src="/shots/log-light.jpg"
+              width="780"
+              height="1696"
+              alt="Logging a visit to a spot, with Fine chosen."
+            />
+          </picture>
         </div>
+      </section>
+
+      <div class="tiles">
+        <!-- Each tile shows real pieces of the app, cut from its screenshots. -->
+        <section class="tile fine">
+          <div class="say">
+            <h2>Log each visit.</h2>
+            <p>Say if you got in. The water level is saved with it.</p>
+          </div>
+          <picture class="ui sheet">
+            <source srcset="/ui/log-dark.jpg" media="(prefers-color-scheme: dark)" />
+            <img
+              src="/ui/log-light.jpg"
+              width="900"
+              height="829"
+              loading="lazy"
+              alt="Logging a visit to Port Bay, with buttons for Fine, Tight, Too low and Too high."
+            />
+          </picture>
+        </section>
+
+        <section class="tile wide split">
+          <div class="say">
+            <h2>See when a spot has water.</h2>
+            <p>The level now and up to two days ahead, compared with your past visits.</p>
+          </div>
+          <!-- A spot's page taken apart, its cards lying on a tilted table. One description stands for all of them. -->
+          <div
+            class="spread"
+            role="img"
+            aria-label="Salt Lake's page: too low at this level, a chart of the water with a line at each level from past visits, and the levels and visits behind them."
+          >
+            <div class="cards">
+              <picture class="ui status">
+                <source srcset="/ui/status-dark.jpg" media="(prefers-color-scheme: dark)" />
+                <img src="/ui/status-light.jpg" width="900" height="386" loading="lazy" alt="" />
+              </picture>
+              <picture class="ui chart">
+                <source srcset="/ui/chart-dark.jpg" media="(prefers-color-scheme: dark)" />
+                <img src="/ui/chart-light.jpg" width="900" height="502" loading="lazy" alt="" />
+              </picture>
+              <picture class="ui levels">
+                <source srcset="/ui/levels-dark.jpg" media="(prefers-color-scheme: dark)" />
+                <img src="/ui/levels-light.jpg" width="900" height="282" loading="lazy" alt="" />
+              </picture>
+              <picture class="ui visits">
+                <source srcset="/ui/visits-dark.jpg" media="(prefers-color-scheme: dark)" />
+                <img src="/ui/visits-light.jpg" width="900" height="243" loading="lazy" alt="" />
+              </picture>
+            </div>
+          </div>
+        </section>
+
+        <section class="tile bay">
+          <div class="say">
+            <h2>Plan a run.</h2>
+            <p>Pick a time and see which stops will have water.</p>
+          </div>
+          <picture class="phone">
+            <source srcset="/shots/run-dark.jpg" media="(prefers-color-scheme: dark)" />
+            <img
+              src="/shots/run-light.jpg"
+              width="780"
+              height="1696"
+              loading="lazy"
+              alt="A run of four stops drawn on the map, with a list saying whether each stop has water that morning."
+            />
+          </picture>
+        </section>
+
+        <section class="tile wide plain">
+          <div class="say">
+            <h2>Private.</h2>
+            <p>No account. Nothing is collected. Your log stays on your iPhone and in your own iCloud.</p>
+          </div>
+        </section>
       </div>
+
+      <section class="again">
+        <p class="soon">Coming soon to the App Store</p>
+        <p class="small quiet">For iPhone. Requires iOS 26 or later.</p>
+      </section>
+
+      <footer class="quiet">
+        <nav>
+          <a href="/privacy">Privacy</a>
+          <a href="/support">Support</a>
+        </nav>
+        <p>Water levels from NOAA. Weather from Apple Weather.</p>
+        <p>Levels come from a gauge that can be miles from your spot. Always check the depth yourself.</p>
+        <p>iPhone and iCloud are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+      </footer>
     </main>
   </body>
 </html>

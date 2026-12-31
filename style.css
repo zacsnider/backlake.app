@@ -59,7 +59,7 @@ main {
 }
 
 h1 {
-  font: 700 28px/1.15 ui-rounded, -apple-system, system-ui, sans-serif;
+  font: 700 28px/1.15 -apple-system, system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -110,7 +110,7 @@ li a::before {
   height: 28px;
   border-radius: 50%;
   background: var(--line);
-  font: 600 15px/1 ui-rounded, -apple-system, system-ui, sans-serif;
+  font: 600 15px/1 -apple-system, system-ui, sans-serif;
 }
 
 /* As tall as the number, so they share a line. */
@@ -133,4 +133,508 @@ footer {
   text-align: center;
   text-wrap: balance;
   font-size: 15px;
+}
+
+footer a {
+  color: var(--action);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The home page and the pages of words: a column from the top of the page, not one card in the middle. */
+.page {
+  --shore: #155443;
+  --rim: rgb(0 0 0 / 0.2);
+  display: block;
+  /* The shared pages centre one card. Left on, that would shrink and centre every block here too. */
+  place-items: normal;
+  padding: 0 20px;
+  overflow-x: hidden;
+  overflow-x: clip;
+  /* Two greens from one family: the bay on the app's map, and a pale tint of the same green. */
+  --fine: #e1f2ee;
+  --bay: #264f47;
+  --shade: rgb(0 0 0 / 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    --shore: #a6e3cd;
+    --rim: rgb(255 255 255 / 0.18);
+    --fine: #19312c;
+    --bay: #1f443d;
+    --shade: rgb(0 0 0 / 0.3);
+  }
+}
+
+.page main,
+.top {
+  display: block;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* The screens beside the main one run off the sides of a phone. A page only cuts off what runs past
+   its own edges when the document around it does so too; otherwise the whole page slides sideways.
+   `clip` is the newer word for it and `hidden` covers browsers that do not know it. */
+html:has(.page) {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* The name on the left and the way to get the app on the right, at the top of every page. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+.name {
+  padding: 12px 0;
+  color: inherit;
+  font: 700 22px/1 -apple-system, system-ui, sans-serif;
+  text-decoration: none;
+}
+
+/* "Coming soon", where the way to get the app will be. A label and not a button, because there is
+   nothing to open until the app is on the App Store: an outline, with no fill. */
+.soon {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--rim);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+h2 {
+  font: 700 24px/1.2 -apple-system, system-ui, sans-serif;
+}
+
+.small {
+  font-size: 15px;
+}
+
+/* The first screen: what the app is for, when you can get it, and the app itself. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 0 72px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The faint shoreline from the app's welcome, behind the words. The drawing is white lines on
+   nothing, so it is used as a mask: it lets this colour through only where a line is, and a
+   second mask fades it out further down, as the app does. It reaches up behind the top bar, and
+   is drawn above it, so `pointer-events: none` lets a tap go through to the links there. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: -72px;
+  left: 50%;
+  width: min(100vw, 1100px);
+  height: 780px;
+  translate: -50% 0;
+  background: var(--shore);
+  opacity: 0.1;
+  mask-image: url("/lines.png"), linear-gradient(#000, rgb(0 0 0 / 0.8) 40%, transparent 85%);
+  mask-size: cover, 100% 100%;
+  mask-position: center top;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+
+.hero h1 {
+  max-width: 11em;
+  font-size: clamp(44px, 11.5vw, 84px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 16em;
+  font-size: clamp(20px, 5.4vw, 24px);
+  line-height: 1.3;
+}
+
+/* Larger under the headline and after the tiles. */
+.hero .soon,
+.again .soon {
+  min-height: 50px;
+  margin-top: 16px;
+  padding: 0 24px;
+  border-radius: 25px;
+  font-size: 17px;
+}
+
+/* A screen from the app in a plain dark frame. The frame's corners follow the screen's:
+   every size here is a share of the phone's width, `--w`. */
+.phone {
+  --w: min(300px, 76vw);
+  display: block;
+  width: var(--w);
+  padding: calc(var(--w) * 0.028);
+  border-radius: calc(var(--w) * 0.165);
+  background: #070908;
+  box-shadow:
+    0 0 0 1px var(--rim),
+    0 32px 64px -32px rgb(0 0 0 / 0.5);
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--w) * 0.137);
+}
+
+/* Three screens under the headline. `--main` is the width of the one in the middle. On a phone it is
+   about half the window, which leaves room for all three, their outer edges in line with the words. */
+.trio {
+  --main: min(340px, 52vw);
+  position: relative;
+  z-index: 0;
+  margin-top: 44px;
+}
+
+.trio .phone {
+  --w: var(--main);
+}
+
+/* The screen each side is a little smaller and sits behind the main one. It faces you as the main
+   one does: turned away, it looked squished. `--far` is how far out it stands, in main-screen widths. */
+.trio .side {
+  --w: calc(var(--main) * 0.86);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  transform: translate(calc(-50% + var(--main) * var(--far)), -50%);
+}
+
+.trio .left {
+  --far: -0.44;
+}
+
+.trio .right {
+  --far: 0.44;
+}
+
+/* What the app does, one tile for each. */
+.tiles {
+  display: grid;
+  gap: 16px;
+}
+
+.tile {
+  display: grid;
+  justify-items: center;
+  align-content: space-between;
+  gap: 36px;
+  overflow: hidden;
+  padding: 36px 24px 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* A bold start and a quiet finish, read as one sentence. */
+.say {
+  max-width: 17em;
+  color: var(--quiet);
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.say h2,
+.say p {
+  display: inline;
+  font: inherit;
+}
+
+.say h2 {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* The phone runs off the bottom of its tile, which shows the top of the screen... */
+.tile .phone {
+  --w: min(280px, 72vw);
+  margin-bottom: calc(var(--w) * -0.53);
+}
+
+/* A piece of the app's own screen, cut out to stand on its own. */
+.ui {
+  display: block;
+  width: var(--w);
+  border-radius: calc(var(--w) * 0.068);
+}
+
+.ui img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* The log sheet comes up from the bottom of its tile, as it does in the app. Its picture stops partway down
+   the buttons, and the last sliver is tucked under the tile's edge so no gap can show there. */
+.ui.sheet {
+  --w: min(330px, 100vw - 90px);
+  margin-bottom: calc(var(--w) * -0.02);
+  border-radius: calc(var(--w) * 0.103) calc(var(--w) * 0.103) 0 0;
+  box-shadow: 0 0 48px rgb(0 0 0 / 0.08);
+}
+
+.tile.fine {
+  background: var(--fine);
+  border-color: transparent;
+}
+
+.tile.bay {
+  background: var(--bay);
+  border-color: transparent;
+}
+
+.tile.bay .say {
+  color: rgb(255 255 255 / 0.72);
+}
+
+.tile.bay .say h2 {
+  color: #fff;
+}
+
+/* A spot's page taken apart, its cards lying on a tilted table. The page is wider than its tile and runs off the right. */
+.spread {
+  --w: min(340px, 66vw);
+  position: relative;
+  width: 100%;
+  height: calc(var(--w) * 1.12);
+}
+
+/* The table. The cards are placed around this point, which is the middle of the page they came from. */
+.cards {
+  position: absolute;
+  top: calc(var(--w) * 0.56);
+  /* On a phone the page starts at the tile's left edge. With room to spare it sits in the middle. */
+  left: max(calc(var(--w) * 0.9), 50%);
+  transform: rotateX(56deg) rotateZ(-36deg);
+}
+
+/* `--y` is how far down the table a card lies, counted in card widths. */
+.cards .ui {
+  position: absolute;
+  top: calc(var(--w) * var(--y));
+  left: calc(var(--w) * -0.5);
+}
+
+/* Every card floats at the same height, so every shadow falls the same way: straight down the screen,
+   wide and faint. The shadows sit on a layer below all the cards, so none of them darkens a neighbour. */
+.cards .ui::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: calc(var(--w) * -0.05) calc(var(--w) * 0.07) calc(var(--w) * 0.16) var(--shade);
+}
+
+.cards .status {
+  --y: -0.875;
+}
+
+.cards .chart {
+  --y: -0.386;
+}
+
+.cards .levels {
+  --y: 0.232;
+}
+
+.cards .visits {
+  --y: 0.605;
+}
+
+.tile.plain {
+  position: relative;
+  isolation: isolate;
+  padding: 56px 24px;
+}
+
+/* The same lines as behind the headline, fading out down the tile. */
+.tile.plain::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background: var(--shore);
+  opacity: 0.1;
+  mask-image: url("/lines.png"), linear-gradient(#000, transparent 90%);
+  mask-size: cover, 100% 100%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+
+.tile.plain .say {
+  max-width: 19em;
+  font-size: 24px;
+}
+
+/* Wide enough for two tiles side by side, with the first and the last across both. */
+@media (min-width: 820px) {
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .tile {
+    padding-top: 48px;
+  }
+
+  .hero {
+    padding-top: 56px;
+  }
+
+  /* With room to spare, the side screens stand further out. */
+  .trio {
+    --main: 370px;
+  }
+
+  .trio .left {
+    --far: -0.62;
+  }
+
+  .trio .right {
+    --far: 0.62;
+  }
+
+  .say {
+    font-size: 23px;
+  }
+
+  .tile.wide {
+    grid-column: 1 / -1;
+  }
+
+  /* On a phone the tiles follow the order you use the app in. Here the widest one leads. */
+  .tile.split {
+    order: -1;
+  }
+
+  /* The lines stop short of a wide window's edges, so they fade out at the sides too. */
+  .hero::before {
+    mask-image:
+      url("/lines.png"), linear-gradient(#000, rgb(0 0 0 / 0.8) 40%, transparent 85%),
+      linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+    mask-size: cover, 100% 100%, 100% 100%;
+  }
+
+  /* Words on the left, the cards on the right, running off the tile's edge. */
+  .tile.split {
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    justify-items: start;
+    gap: 48px;
+    padding: 0 0 0 72px;
+    text-align: left;
+  }
+
+  .tile.split .say {
+    max-width: 12em;
+    font-size: 36px;
+    line-height: 1.15;
+  }
+
+  .tile.split .spread {
+    --w: 340px;
+    height: 480px;
+  }
+
+  .tile.split .cards {
+    top: calc(var(--w) * 0.72);
+    left: calc(var(--w) * 0.95);
+  }
+
+  .ui.sheet {
+    --w: min(440px, 50vw - 80px);
+  }
+
+  .tile.plain {
+    padding: 88px 72px;
+  }
+
+  .tile.plain .say {
+    font-size: 36px;
+    line-height: 1.15;
+  }
+}
+
+/* The way to get the app once more, after the tiles. For now, that it is coming soon. */
+.again {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 80px 0 72px;
+  text-align: center;
+}
+
+.page footer {
+  display: grid;
+  gap: 8px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 0 56px;
+  border-top: 1px solid var(--line);
+}
+
+/* Each link is as tall as a finger needs. */
+footer nav {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 17px;
+}
+
+footer nav a {
+  padding: 12px;
+}
+
+/* A page of words: privacy and support. */
+.page .words {
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 24px 0 72px;
+}
+
+.words h1 {
+  margin: 24px 0 4px;
+  font-size: clamp(40px, 10vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.words h2 {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.words a {
+  color: var(--action);
 }
